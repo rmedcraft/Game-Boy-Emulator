@@ -1,0 +1,10 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "balls",
+            "type": "shell",
+            "command": "g++ ${fileBasename} -o output/${fileBasenameNoExtension}.o"
+        }
+    ]
+}
