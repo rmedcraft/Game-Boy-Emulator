@@ -1,2 +1,11 @@
+---
+BasedOnStyle: Chromium
+AlignConsecutiveAssignments: None
+AlignEscapedNewlines: Left
+TabWidth: 4
+UseTab: Always
 IndentWidth: 4
-AllowShortFunctionsOnASingleLine: InlineOnly
+AllowShortFunctionsOnASingleLine: None
+IndentPPDirectives: BeforeHash
+AccessModifierOffset: -2
+...
