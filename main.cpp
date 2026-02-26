@@ -10,6 +10,7 @@ int main() {
 	com.publisher();
 	com.ROMSize();
 	com.getCartType();
+	com.checksums();
 	com.closeROM();
 
 	return 0;
