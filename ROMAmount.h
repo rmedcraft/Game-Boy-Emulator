@@ -26,6 +26,7 @@ class ROMAmount {
 			case 0x08:
 				return {8192, 512};
 		}
+		return {0, 0};
 	}
 };
 
@@ -90,6 +91,6 @@ class cartType {
 			case -1:
 				return "HuC1+RAM+BATTERY";
 		}
-		return "fuck";
+		return "Unknown";
 	}
 };
