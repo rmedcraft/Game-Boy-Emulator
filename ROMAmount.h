@@ -5,26 +5,26 @@ using namespace std;
 
 class ROMAmount {
   public:
-	pair<int, int> getROMSize(char c) {
+	pair<float, int> getROMSize(char c) {
 		switch (c) {
 			case 0x00:
-				return {32, 2};
+				return {32768, 2};	// 32 KiB
 			case 0x01:
-				return {64, 4};
+				return {65536, 4};	// 64 KiB
 			case 0x02:
-				return {128, 8};
+				return {131072, 8};	 // 128 KiB
 			case 0x03:
-				return {256, 16};
+				return {262144, 16};  // 256 KiB
 			case 0x04:
-				return {512, 32};
+				return {524288, 32};  // 512 KiB
 			case 0x05:
-				return {1024, 64};
+				return {1048576, 64};  // 1024 KiB
 			case 0x06:
-				return {2048, 128};
+				return {2097152, 128};	// 2048 KiB
 			case 0x07:
-				return {4096, 256};
+				return {4194304, 256};	// 4096 KiB
 			case 0x08:
-				return {8192, 512};
+				return {8388608, 512};	// 8192 KiB
 		}
 		return {0, 0};
 	}
