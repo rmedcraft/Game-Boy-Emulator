@@ -1,3 +1,4 @@
+#include <cstdint>
 #include <string>
 #include <utility>
 
@@ -5,7 +6,7 @@ using namespace std;
 
 class ROMAmount {
   public:
-	pair<float, int> getROMSize(char c) {
+	pair<uint32_t, int> getROMSize(char c) {
 		switch (c) {
 			case 0x00:
 				return {32768, 2};	// 32 KiB

@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <iostream>
+#include <numeric>
 #include <string>
 #include "ROMAmount.h"
 #include "publishers.h"
@@ -15,7 +16,7 @@ using namespace std;
 class ROMInfo {
   public:
 	FILE* rom;
-	uint16_t daROMSize = 0;
+	uint32_t daROMSize = 0;
 
 	void openROM() {
 		rom = fopen(input_rom, "rb");
@@ -90,10 +91,10 @@ class ROMInfo {
 		pair<int, int> sizeNBank = variableName.getROMSize(c);
 
 		// store ROM size in bytes
-		this -> daROMSize = get<0>(sizeNBank);
+		this->daROMSize = get<0>(sizeNBank);
 
 		// print them bad boys
-		printf("ROM Size: %d bytes\n", daROMSize);
+		printf("ROM Size: %d bytes\n", this->daROMSize);
 		printf("Number of ROM banks: %d\n", get<1>(sizeNBank));
 	}
 
@@ -134,8 +135,15 @@ class ROMInfo {
 		uint16_t ROMByteSum = 0;
 		char c;
 
+		uint16_t start = 0x0, end = 0x014E;
+		uint16_t dumpLength = end - start;
+		char dump[dumpLength];
+
 		// WE CAN FIND HOW BIG THE FILE IS BASED OFF THE ROM SIZE FROM the
 		// ROMSize() function
+
+		// put bytes 0x0-0x14E and 0x0150-EOF into a char array and then sum the
+		// sum of the array
 
 		// ensures we start at the start of the file
 		rewind(rom);
@@ -143,7 +151,8 @@ class ROMInfo {
 		// filePos = ftell(rom);
 
 		// while (filePos < daROMSize) {
-		for (uint16_t i = 0; i < daROMSize + 1; i++) {
+		/*
+		for (uint32_t i = 0; i < this->daROMSize + 1; i++) {
 			// cout << "looking at byte " << i << endl;
 			if (i == 0x14E) {
 				// skip over $014E and $014F
@@ -152,10 +161,21 @@ class ROMInfo {
 				i += 2;
 				continue;
 			}
-			c = (uint16_t)fgetc(rom);
+			c = fgetc(rom);
 			ROMByteSum += c;
 			// filePos = ftell(rom);
 		}
+			*/
+
+		fgets(dump, daROMSize, rom);
+
+		dump[0x014E] = 0;
+		dump[0x014F] = 0;
+
+		int n = sizeof(dump) / sizeof(dump[0]);
+		uint16_t balls = reduce(dump, dump + n, 0);
+
+		
 
 		// start reading the file from where we want it
 		fseek(rom, 0x014E, SEEK_SET);
@@ -171,7 +191,7 @@ class ROMInfo {
 
 		printf("0x%X and 0x%X\n", byte1, byte2);
 
-		printf("Global Checksum: 0x%u\ns", ROMByteSum);
+		printf("Global Checksum: 0x%u\n", ROMByteSum);
 		printf("it should be 0x%X\n", checker);
 	}
 
