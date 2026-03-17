@@ -13,5 +13,5 @@ int main() {
 	com.checksums();
 	com.closeROM();
 
-	return 0;
+	return 67;
 }
